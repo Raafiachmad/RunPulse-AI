@@ -1,13 +1,13 @@
+
+
 # 🏃 RunPulse AI
 ### Intelligent Running Performance & Endurance Analysis
 
 **Pahami Ritme. Analisis Performa. Prediksi Kecepatan.**
 
-RunPulse AI adalah aplikasi berbasis **Artificial Intelligence (AI) dan Deep Learning** yang dikembangkan untuk membantu menganalisis karakteristik aktivitas lari serta memprediksi kecepatan berdasarkan pola data latihan sebelumnya.
+RunPulse AI merupakan aplikasi Artificial Intelligence (AI) berbasis Deep Learning untuk menganalisis karakteristik aktivitas lari dan memprediksi kecepatan berdasarkan pola historis aktivitas.
 
-Melalui pemanfaatan data detak jantung, kecepatan, ketinggian, dan interval waktu, RunPulse AI mengolah informasi aktivitas lari menjadi visualisasi analitis dan prediksi berbasis model Deep Learning.
-
-Proyek ini mengimplementasikan dan membandingkan dua arsitektur, yaitu **Long Short-Term Memory (LSTM)** dan **1D Convolutional Neural Network (1D-CNN)**, untuk mempelajari pola temporal pada data aktivitas lari.
+Proyek ini menggunakan dua arsitektur Deep Learning, yaitu **Long Short-Term Memory (LSTM)** dan **1D Convolutional Neural Network (1D-CNN)**. Hasil analisis dan prediksi disajikan melalui dashboard interaktif berbasis Streamlit.
 
 ---
 
@@ -19,23 +19,20 @@ Proyek ini mengimplementasikan dan membandingkan dua arsitektur, yaitu **Long Sh
 4. [Metodologi dan Pengembangan Model](#-metodologi-dan-pengembangan-model)
 5. [Hasil Eksperimen dan Evaluasi](#-hasil-eksperimen-dan-evaluasi)
 6. [Fitur Aplikasi Web](#-fitur-aplikasi-web)
-7. [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
+7. [Teknologi yang Digunakan](#️-teknologi-yang-digunakan)
 8. [Struktur Proyek](#-struktur-proyek)
 9. [Instalasi dan Cara Menjalankan](#-instalasi-dan-cara-menjalankan)
 10. [Sumber Dataset dan Referensi](#-sumber-dataset-dan-referensi)
-11. [Batasan Sistem](#-batasan-sistem)
+11. [Batasan Sistem](#️-batasan-sistem)
 12. [Demo Aplikasi](#-demo-aplikasi)
-13. [Pengembangan Selanjutnya](#-pengembangan-selanjutnya)
 
 ---
 
 ## 🔍 Tentang Proyek
 
-RunPulse AI dikembangkan sebagai sistem analisis performa aktivitas lari yang menggabungkan pengolahan data, visualisasi interaktif, dan prediksi menggunakan Deep Learning.
+RunPulse AI menggabungkan pengolahan data aktivitas lari, visualisasi interaktif, analisis performa, dan prediksi kecepatan menggunakan Deep Learning.
 
-Aplikasi ini berfokus pada pemanfaatan pola historis aktivitas lari untuk memahami hubungan antara beberapa indikator latihan dan memperkirakan nilai kecepatan pada timestep berikutnya.
-
-RunPulse AI tidak hanya menampilkan angka prediksi, tetapi juga menyediakan informasi pendukung agar pengguna dapat mengeksplorasi karakteristik aktivitas lari melalui dashboard.
+Sistem memanfaatkan empat fitur sekuensial utama, yaitu detak jantung, kecepatan, ketinggian, dan interval waktu. Model mempelajari pola dari 30 timestep sebelumnya untuk memperkirakan kecepatan pada timestep berikutnya.
 
 ### Identitas Proyek
 
@@ -44,7 +41,7 @@ RunPulse AI tidak hanya menampilkan angka prediksi, tetapi juga menyediakan info
 | Nama proyek | RunPulse AI |
 | Kategori | Health |
 | Subtopik | Running Performance & Endurance Analysis |
-| Jenis data | Tabular dan sekuensial |
+| Jenis data | Data numerik dan sekuensial |
 | Permasalahan | Analisis performa dan prediksi kecepatan lari |
 | Pendekatan | Deep Learning |
 | Model | LSTM dan 1D-CNN |
@@ -53,46 +50,46 @@ RunPulse AI tidak hanya menampilkan angka prediksi, tetapi juga menyediakan info
 
 ## 🎯 Latar Belakang dan Tujuan
 
-Aktivitas lari menghasilkan berbagai informasi yang dapat digunakan untuk memahami karakteristik performa seseorang. Beberapa di antaranya adalah detak jantung, kecepatan, perubahan ketinggian, serta durasi aktivitas.
+Aktivitas lari menghasilkan informasi seperti detak jantung, kecepatan, ketinggian, dan durasi. Informasi tersebut dapat dianalisis untuk memahami karakteristik aktivitas dan perubahan performa.
 
-Namun, data tersebut tidak cukup hanya ditampilkan sebagai kumpulan angka. Diperlukan pengolahan dan analisis untuk menemukan pola yang dapat memberikan informasi lebih bermakna.
-
-Oleh karena itu, RunPulse AI dikembangkan dengan tujuan:
+RunPulse AI dikembangkan untuk:
 
 1. Menganalisis karakteristik data aktivitas lari.
-2. Mengeksplorasi hubungan antara detak jantung dan kecepatan.
-3. Mengamati pola perubahan performa berdasarkan data latihan.
+2. Mengeksplorasi hubungan detak jantung dan kecepatan.
+3. Mengamati pola performa dan indikator endurance berdasarkan data.
 4. Membangun model Deep Learning untuk memprediksi kecepatan.
-5. Membandingkan performa LSTM dan 1D-CNN.
-6. Menyajikan hasil analisis dan prediksi melalui aplikasi web interaktif.
+5. Membandingkan kinerja model LSTM dan 1D-CNN.
+6. Menampilkan hasil analisis dan prediksi melalui aplikasi web interaktif.
 
 ## 📊 Dataset
 
 ### Sumber Dataset
 
-Dataset yang digunakan berasal dari keluarga dataset **Endomondo / FitRec**, yang dikembangkan untuk penelitian terkait data aktivitas fisik dan detak jantung.
+Dataset berasal dari keluarga **Endomondo / FitRec**, yang digunakan dalam penelitian mengenai data aktivitas fisik dan detak jantung.
 
-Sumber penelitian:
+Sumber resmi:
 
 - [UCSD FitRec Dataset](https://cseweb.ucsd.edu/~jmcauley/datasets.html#fitness)
 
-Dataset tersebut menyediakan informasi aktivitas olahraga, termasuk data detak jantung dan karakteristik aktivitas.
+Referensi penelitian:
 
-### Karakteristik Dataset yang Digunakan
+Ni, J., Muhlstein, L., & McAuley, J. (2019). *Modeling heart rate and activity data for personalized fitness recommendation*. Proceedings of The Web Conference (WWW 2019).
 
-Dataset hasil pemrosesan dalam proyek ini memiliki karakteristik berikut:
+### Karakteristik Dataset
+
+Dataset hasil pemrosesan yang digunakan dalam proyek ini memiliki karakteristik berikut:
 
 | Keterangan | Jumlah |
 |---|---:|
-| Data training | 27.114 |
-| Data validation | 6.881 |
-| Data testing | 6.191 |
-| **Total data** | **40.186** |
-| Jumlah kolom | **20** |
+| Training | 27.114 |
+| Validation | 6.881 |
+| Testing | 6.191 |
+| **Total** | **40.186** |
+| **Jumlah kolom** | **20** |
 
-Seluruh data pada ketiga split tersebut merupakan aktivitas dengan kategori olahraga `run`.
+Seluruh data yang digunakan telah difilter untuk aktivitas olahraga lari (*run*).
 
-### Distribusi Data
+### Distribusi Workout Type
 
 | Workout Type | Training | Validation | Testing |
 |---|---:|---:|---:|
@@ -100,41 +97,35 @@ Seluruh data pada ketiga split tersebut merupakan aktivitas dengan kategori olah
 | RECOVERY | 9.946 | 2.991 | 2.158 |
 | INTENSIVE | 1.424 | 301 | 375 |
 
-### Variabel yang Digunakan
-
-Dalam proses prediksi kecepatan, empat fitur sekuensial utama digunakan sebagai masukan:
+### Fitur Sekuensial
 
 | Fitur | Keterangan |
 |---|---|
 | Heart Rate | Detak jantung |
-| Speed | Kecepatan aktivitas lari |
+| Speed | Kecepatan aktivitas |
 | Altitude | Ketinggian |
 | Delta Seconds | Selisih waktu antarobservasi |
 
 Target prediksi adalah nilai `Speed` pada timestep berikutnya.
 
-**Catatan:** Dataset yang digunakan merupakan hasil pemrosesan dari sumber penelitian. File dataset tidak disertakan dalam repositori karena ukurannya dan ketentuan distribusi sumber dataset. Pengguna perlu memperoleh dataset sesuai ketentuan sumber aslinya.
+**Catatan dataset:** Dataset yang telah diproses tidak disertakan dalam repository karena ukuran file yang besar dan ketentuan sumber dataset. Pengguna perlu memperoleh dan menyiapkan data sesuai ketentuan sumber aslinya.
 
 ## 🧠 Metodologi dan Pengembangan Model
-
-RunPulse AI menggunakan pendekatan pembelajaran sekuensial untuk mempelajari hubungan antarobservasi aktivitas lari.
 
 ### 1. Data Preparation
 
 Tahapan pengolahan data meliputi:
 
-- Pemeriksaan struktur dan kualitas dataset.
-- Pemilihan data aktivitas lari.
+- Audit struktur dan kualitas dataset.
+- Pemilihan aktivitas lari.
 - Pemeriksaan nilai yang tidak valid.
 - Pengolahan fitur sekuensial.
 - Pembagian data menjadi training, validation, dan testing.
-- Normalisasi fitur untuk kebutuhan pelatihan model.
+- Normalisasi fitur berdasarkan data training.
 
 ### 2. Sequence Preparation
 
-Data aktivitas disusun menjadi urutan pengamatan menggunakan pendekatan sliding window.
-
-Konfigurasi input yang digunakan:
+Data disusun menggunakan pendekatan *sliding window*.
 
 | Parameter | Nilai |
 |---|---:|
@@ -142,31 +133,29 @@ Konfigurasi input yang digunakan:
 | Jumlah fitur input | 4 |
 | Target | Speed timestep berikutnya |
 
-Dengan demikian, model memanfaatkan 30 pengamatan sebelumnya untuk memperkirakan kecepatan pada pengamatan berikutnya.
+Dengan pendekatan ini, model menggunakan 30 pengamatan sebelumnya untuk memperkirakan kecepatan pada pengamatan selanjutnya.
 
-### 3. Model LSTM
+### 3. LSTM
 
-**Long Short-Term Memory (LSTM)** merupakan arsitektur Recurrent Neural Network yang dirancang untuk mempelajari ketergantungan informasi dalam data sekuensial.
+Long Short-Term Memory (LSTM) merupakan arsitektur Recurrent Neural Network yang dirancang untuk mempelajari hubungan temporal dalam data sekuensial.
 
-Dalam proyek ini, LSTM digunakan untuk mempelajari perubahan pola aktivitas lari berdasarkan urutan data historis.
+Dalam RunPulse AI, LSTM digunakan untuk mempelajari pola perubahan aktivitas lari berdasarkan rangkaian pengamatan sebelumnya.
 
-### 4. Model 1D-CNN
+### 4. 1D-CNN
 
-**One-Dimensional Convolutional Neural Network (1D-CNN)** menggunakan operasi konvolusi satu dimensi untuk mengenali pola lokal dalam data sekuensial.
+One-Dimensional Convolutional Neural Network (1D-CNN) menggunakan operasi konvolusi satu dimensi untuk mengenali pola lokal dalam data sekuensial.
 
-Model ini digunakan sebagai pendekatan pembanding terhadap LSTM dalam mempelajari pola perubahan kecepatan dan fitur aktivitas lari.
+Model ini digunakan sebagai pembanding terhadap LSTM dalam mempelajari pola perubahan fitur aktivitas lari.
 
-### 5. Model Evaluation
+### 5. Evaluasi Model
 
-Kedua model dievaluasi menggunakan data testing dan metrik:
+Kedua model dibandingkan menggunakan data testing dengan metrik:
 
-- **MAE (Mean Absolute Error):** Mengukur rata-rata nilai absolut kesalahan prediksi.
-- **RMSE (Root Mean Squared Error):** Mengukur kesalahan prediksi dengan memberikan penalti lebih besar pada kesalahan yang besar.
-- **R² (Coefficient of Determination):** Mengukur kemampuan prediksi dalam menjelaskan variasi nilai aktual.
+- **MAE:** Mengukur rata-rata kesalahan absolut prediksi.
+- **RMSE:** Mengukur kesalahan prediksi dengan penalti lebih besar pada kesalahan besar.
+- **R²:** Mengukur kemampuan model dalam menjelaskan variasi target.
 
 ## 📈 Hasil Eksperimen dan Evaluasi
-
-Berikut merupakan hasil evaluasi kedua model berdasarkan eksperimen yang telah dilakukan.
 
 ### Perbandingan Kinerja Model
 
@@ -179,18 +168,18 @@ Berikut merupakan hasil evaluasi kedua model berdasarkan eksperimen yang telah d
 
 Berdasarkan hasil pengujian:
 
-1. LSTM memperoleh MAE sebesar 0,063903, lebih rendah dibandingkan 1D-CNN sebesar 0,087773.
-2. Nilai RMSE LSTM sebesar 0,105116 juga lebih rendah daripada 1D-CNN sebesar 0,141558.
-3. LSTM menghasilkan nilai R² sebesar 0,997692, sedangkan 1D-CNN memperoleh 0,995815.
-4. Berdasarkan ketiga metrik tersebut, LSTM memberikan hasil prediksi yang lebih baik pada data testing yang digunakan.
+1. LSTM menghasilkan MAE sebesar 0,063903, lebih rendah dibandingkan 1D-CNN sebesar 0,087773.
+2. RMSE LSTM sebesar 0,105116, lebih rendah daripada 1D-CNN sebesar 0,141558.
+3. R² LSTM sebesar 0,997692, sedangkan 1D-CNN memperoleh 0,995815.
+4. Berdasarkan ketiga metrik tersebut, LSTM memberikan hasil prediksi terbaik pada pengujian proyek ini.
 
-Dengan demikian, LSTM menjadi model dengan kinerja terbaik pada eksperimen RunPulse AI.
+Dengan demikian, LSTM menjadi model terbaik dalam eksperimen RunPulse AI.
 
-Hasil evaluasi tersebut berlaku untuk dataset dan skenario pengujian proyek ini. Nilai R² yang tinggi tidak secara otomatis menjamin performa yang sama pada pengguna atau kondisi latihan yang berbeda.
+Hasil tersebut berlaku untuk dataset dan skenario pengujian yang digunakan. Nilai evaluasi tidak menjamin performa yang sama pada pengguna atau kondisi latihan yang berbeda.
 
 ### Visualisasi Eksperimen
 
-**Perbandingan Model**
+**Perbandingan Kesalahan Model**
 
 ![Perbandingan kesalahan model](notebooks/results/model_error_comparison.png)
 
@@ -204,53 +193,53 @@ Hasil evaluasi tersebut berlaku untuk dataset dan skenario pengujian proyek ini.
 
 ## 💻 Fitur Aplikasi Web
 
-RunPulse AI dikembangkan menggunakan Streamlit dan memiliki beberapa halaman utama.
+RunPulse AI menggunakan Streamlit dengan halaman berikut:
 
 ### 1. Dashboard Utama
 
-Menampilkan gambaran umum dataset dan informasi aktivitas lari yang telah diproses.
+Menampilkan gambaran umum data aktivitas lari, jumlah workout, pengguna, detak jantung, dan kecepatan.
 
 ### 2. Analisis Performa
 
-Menyediakan eksplorasi karakteristik aktivitas lari melalui visualisasi, termasuk:
+Menyediakan visualisasi interaktif untuk mengeksplorasi:
 
 - Distribusi jenis latihan.
 - Hubungan detak jantung dan kecepatan.
-- Hubungan durasi dan kecepatan.
-- Karakteristik aktivitas berdasarkan data yang tersedia.
+- Distribusi durasi aktivitas.
+- Hubungan ketinggian dan kecepatan.
+- Indikator performa dan endurance.
 
 ### 3. Prediksi Kecepatan
 
-Memungkinkan pengguna menjalankan prediksi kecepatan menggunakan model LSTM dan 1D-CNN.
+Menggunakan model LSTM dan 1D-CNN untuk memprediksi kecepatan berdasarkan input sekuensial.
 
-Hasil prediksi kedua model ditampilkan untuk memberikan gambaran perbandingan hasil estimasi.
+Pengguna dapat membandingkan hasil prediksi kedua model.
 
 ### 4. Evaluasi Model
 
-Menampilkan hasil evaluasi dan perbandingan model melalui:
+Menampilkan:
 
-- Tabel metrik MAE, RMSE, dan R².
-- Grafik perbandingan metrik.
-- Visualisasi aktual dan prediksi.
+- Perbandingan MAE, RMSE, dan R².
+- Grafik aktual dan prediksi.
 - Distribusi kesalahan prediksi.
-- Analisis hasil evaluasi.
+- Perbandingan performa kedua model.
 
 ## 🛠️ Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
 |---|---|
-| Python | Bahasa pemrograman utama |
+| Python | Bahasa pemrograman |
 | TensorFlow / Keras | Pengembangan Deep Learning |
 | Pandas | Pengolahan data |
 | NumPy | Komputasi numerik |
-| Scikit-learn | Pemrosesan data dan evaluasi |
+| Scikit-learn | Pemrosesan dan evaluasi |
 | Matplotlib | Visualisasi |
 | Plotly | Visualisasi interaktif |
-| Streamlit | Pengembangan aplikasi web |
-| PyArrow | Membaca dan mengolah Parquet |
-| PDM | Manajemen dependensi Python |
-| Jupyter Notebook | Eksperimen dan dokumentasi proses |
-| Git & GitHub | Version control dan repositori proyek |
+| Streamlit | Aplikasi web |
+| PyArrow | Membaca file Parquet |
+| PDM | Manajemen dependensi |
+| Jupyter Notebook | Eksperimen model |
+| Git & GitHub | Version control |
 
 ## 📁 Struktur Proyek
 
@@ -258,15 +247,18 @@ Menampilkan hasil evaluasi dan perbandingan model melalui:
 RunPulse-AI/
 │
 ├── app/
-│   ├── main.py
+│   ├── assets/
+│   │   └── scaler.json
+│   ├── components/
 │   ├── pages/
 │   │   ├── 1_Analisis_Performa.py
 │   │   ├── 2_Prediksi_Kecepatan.py
 │   │   └── 3_Evaluasi_Model.py
-│   ├── components/
-│   └── utils/
-│       ├── data_loader.py
-│       └── model_loader.py
+│   ├── utils/
+│   │   ├── data_loader.py
+│   │   └── model_loader.py
+│   ├── main.py
+│   └── test_model_loader.py
 │
 ├── notebooks/
 │   ├── 01_dataset_audit.ipynb
@@ -284,12 +276,18 @@ RunPulse-AI/
 │
 ├── Data/
 │   └── Processed/
+│       ├── train.parquet
+│       ├── validation.parquet
+│       └── test.parquet
 │
 ├── .gitignore
 ├── pdm.lock
 ├── pyproject.toml
+├── requirements.txt
 └── README.md
 ```
+
+*Catatan: Folder `Data/Processed/` merupakan struktur data lokal dan tidak disertakan dalam repository GitHub.*
 
 ## 🚀 Instalasi dan Cara Menjalankan
 
@@ -303,19 +301,27 @@ RunPulse-AI/
 ### 1. Clone Repository
 
 ```bash
-git clone <URL_REPOSITORY_GITHUB>
+git clone https://github.com/Raafiachmad/RunPulse-AI.git
 cd RunPulse-AI
 ```
 
 ### 2. Instal Dependensi
 
+Menggunakan PDM:
+
 ```bash
 pdm sync
 ```
 
-### 3. Siapkan Dataset dan Model
+Alternatif menggunakan pip:
 
-Siapkan dataset hasil pemrosesan pada direktori:
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Siapkan Dataset
+
+Siapkan file dataset hasil pemrosesan pada:
 
 ```text
 Data/Processed/
@@ -324,23 +330,26 @@ Data/Processed/
 └── test.parquet
 ```
 
-Pastikan model terlatih tersedia pada:
+### 4. Pastikan Model dan Scaler Tersedia
 
 ```text
 notebooks/models/
 ├── lstm_best.keras
 └── cnn_best.keras
+
+app/assets/
+└── scaler.json
 ```
 
-### 4. Jalankan Aplikasi
+### 5. Jalankan Aplikasi
 
 ```bash
 pdm run streamlit run app/main.py
 ```
 
-### 5. Buka Aplikasi
+### 6. Akses Aplikasi
 
-Akses alamat berikut melalui browser:
+Buka browser dan akses:
 
 ```text
 http://localhost:8501
@@ -348,37 +357,37 @@ http://localhost:8501
 
 ## 📚 Sumber Dataset dan Referensi
 
-1. Ni, J., Muhlstein, L., & McAuley, J. (2019). *Modeling heart rate and activity data for personalized fitness recommendation*. Proceedings of The Web Conference (WWW 2019).
-2. [UCSD FitRec Dataset – University of California San Diego](https://cseweb.ucsd.edu/~jmcauley/datasets.html#fitness)
-3. Dokumentasi [TensorFlow](https://www.tensorflow.org/).
-4. Dokumentasi [Streamlit](https://docs.streamlit.io/).
+1. Ni, J., Muhlstein, L., & McAuley, J. (2019). *Modeling heart rate and activity data for personalized fitness recommendation*. The Web Conference (WWW 2019).
+2. [UCSD FitRec Dataset](https://cseweb.ucsd.edu/~jmcauley/datasets.html#fitness).
+3. [Dokumentasi TensorFlow](https://www.tensorflow.org/).
+4. [Dokumentasi Streamlit](https://docs.streamlit.io/).
 
 ## ⚠️ Batasan Sistem
 
-RunPulse AI merupakan proyek analisis data dan prediksi performa aktivitas lari, bukan perangkat medis.
-
-Beberapa batasan sistem:
+RunPulse AI merupakan proyek analisis dan prediksi aktivitas lari, bukan perangkat medis.
 
 - Prediksi bergantung pada kualitas dan karakteristik data masukan.
-- Hasil prediksi merupakan estimasi model, bukan nilai kecepatan yang dijamin.
-- Hasil eksperimen tidak otomatis dapat digeneralisasi ke seluruh pelari.
-- Analisis endurance merupakan eksplorasi pola performa berdasarkan data, bukan diagnosis kondisi fisik atau medis.
+- Hasil prediksi merupakan estimasi model.
+- Hasil eksperimen tidak otomatis dapat digeneralisasi kepada seluruh pelari.
+- Analisis endurance merupakan eksplorasi pola performa, bukan diagnosis kondisi fisik atau medis.
 
 ## 🌐 Demo Aplikasi
 
-**Demo Online:** Akan ditambahkan setelah proses deployment selesai.
+**Repository GitHub:**  
+https://github.com/Raafiachmad/RunPulse-AI
 
-**Repositori GitHub:** Akan ditambahkan setelah repositori dipublikasikan.
+**Demo Online:**  
+Akan diperbarui setelah deployment Streamlit Community Cloud berhasil dilakukan.
+
+---
 
 ## 🔮 Pengembangan Selanjutnya
 
-Beberapa pengembangan yang dapat dilakukan:
-
-- Peningkatan kemampuan generalisasi model.
-- Eksperimen hyperparameter untuk memperoleh konfigurasi model yang lebih optimal.
-- Pengembangan visualisasi riwayat performa aktivitas lari.
-- Penyempurnaan pengalaman pengguna dan responsivitas antarmuka.
-- Pengembangan deployment aplikasi agar dapat diakses secara publik.
+- Meningkatkan kemampuan generalisasi model.
+- Melakukan eksperimen hyperparameter.
+- Mengembangkan visualisasi riwayat performa.
+- Menyempurnakan pengalaman pengguna dan responsivitas antarmuka.
+- Mempublikasikan aplikasi melalui Streamlit Community Cloud.
 
 ---
 
@@ -395,3 +404,4 @@ Dikembangkan sebagai Proyek Ujian Akhir Praktikum Pembelajaran Mesin.
 2026
 
 </div>
+
