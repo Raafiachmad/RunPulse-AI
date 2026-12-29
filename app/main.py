@@ -2,7 +2,7 @@
 import streamlit as st
 import plotly.express as px
 
-from app.utils.data_loader import load_workout_data, load_model_results
+from utils.data_loader import load_workout_data, load_model_results
 
 
 st.set_page_config(

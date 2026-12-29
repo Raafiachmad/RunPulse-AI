@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from app.utils.model_loader import load_runpulse_models, predict_speed
+from utils.model_loader import load_runpulse_models, predict_speed
 
 
 # =====================================================
