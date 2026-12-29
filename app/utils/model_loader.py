@@ -17,9 +17,8 @@ MODEL_DIR = ROOT_DIR / "notebooks" / "models"
 
 SCALER_PATH = (
     ROOT_DIR
-    / "notebooks"
-    / "Data"
-    / "normalized_sequences"
+    / "app"
+    / "assets"
     / "scaler.json"
 )
 
