@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.py[codz]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PDM
+.pdm-python
+
+# Dataset besar dan hasil preprocessing
+Data/
+notebooks/Data/
+
+# Cache dan temporary files
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
