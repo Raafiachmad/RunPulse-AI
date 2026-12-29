@@ -377,8 +377,7 @@ RunPulse AI merupakan proyek analisis dan prediksi aktivitas lari, bukan perangk
 https://github.com/Raafiachmad/RunPulse-AI
 
 **Demo Online:**  
-Akan diperbarui setelah deployment Streamlit Community Cloud berhasil dilakukan.
-
+https://runpulse-ai-derasolryeouy6pui7ig2k.streamlit.app/
 ---
 
 ## 🔮 Pengembangan Selanjutnya
